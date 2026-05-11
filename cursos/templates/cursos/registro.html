@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm mt-5">
+            <div class="card-header bg-primary text-white text-center">
+                <h3 class="mb-0">Crear una Cuenta</h3>
+            </div>
+            <div class="card-body">
+                <p class="text-center text-muted">Únete a la plataforma de Ingeniería de Sistemas</p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <!-- Renderizamos el formulario con estilos básicos -->
+                    {{ form.as_p }}
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">Registrarme</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center bg-white">
+                <small class="text-muted">¿Ya tienes cuenta? <a href="{% url 'admin:login' %}">Inicia sesión aquí</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

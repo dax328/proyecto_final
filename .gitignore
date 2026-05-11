@@ -1,0 +1,22 @@
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entornos virtuales (por si acaso)
+venv/
+env/
+
+# Archivos de Django y Base de Datos local
+*.log
+db.sqlite3
+db.sqlite3-journal
+
+# Archivos multimedia subidos por los usuarios
+media/
+cursos_portadas/
+lecciones_material/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

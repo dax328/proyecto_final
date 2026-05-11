@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="display-4">Catálogo de Cursos</h1>
+    <p class="lead">Explora los cursos disponibles de Ingeniería de Sistemas.</p>
+</div>
+
+<div class="row">
+    {% for curso in cursos %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            {% if curso.imagen_portada %}
+                <img src="{{ curso.imagen_portada.url }}" class="card-img-top" alt="{{ curso.titulo }}">
+            {% else %}
+                <div class="card-img-top bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <span>Sin Imagen</span>
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ curso.titulo }}</h5>
+                <p class="card-text text-truncate">{{ curso.descripcion }}</p>
+                <p class="text-muted small">Profesor: {{ curso.profesor.username }}</p>
+            </div>
+            <div class="card-footer bg-white border-top-0">
+                <a href="#" class="btn btn-primary w-100">Ver Detalles</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center">
+        <p class="text-muted">Aún no hay cursos disponibles en el catálogo.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
